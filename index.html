@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#FAF9F6" name="theme-color"/>
+<meta content="FieldPulse — a considered workspace for field operations. Monitor tasks, protect SLA windows, and make confident dispatch decisions." name="description"/>
+<title>FieldPulse — Operations, considered.</title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" href="assets/fonts/archivo-normal-400.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="assets/fonts/fraunces-normal-500.woff2" rel="preload" type="font/woff2"/>
+<link href="styles.css" rel="stylesheet"/>
+<script defer="" src="app.js"></script>
+</head>
+<body><a class="skip-link" href="#mainContent">Langsung ke konten</a>
+
+
+<div class="shell">
+<!-- ================= SIDEBAR ================= -->
+<aside class="side">
+<div class="logo">
+<span class="mark"><svg fill="none" height="17" viewbox="0 0 24 24" width="17"><path d="M3 12h4l2.5-6 4 12L16 12h5" stroke="#FAF9F6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path></svg></span>
+<span class="lt2">FieldPulse</span>
+</div>
+<nav aria-label="Navigasi utama" class="nav" id="sidenav">
+<button aria-current="page" aria-label="Dashboard" class="on" data-view="dashboard" title="Dashboard" type="button"><span aria-hidden="true" class="nidx">01</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="8" rx="2" width="8" x="3" y="3"></rect><rect height="8" rx="2" width="8" x="13" y="3"></rect><rect height="8" rx="2" width="8" x="3" y="13"></rect><rect height="8" rx="2" width="8" x="13" y="13"></rect></svg><span class="lbl">Dashboard</span></button>
+<button aria-label="Tasks" data-view="tasks" title="Tasks" type="button"><span aria-hidden="true" class="nidx">02</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-linecap="round"></path></svg><span class="lbl">Tasks</span><span class="cnt" id="cntTasks">—</span></button>
+<button aria-label="Dispatch board" data-view="dispatch" title="Dispatch board" type="button"><span aria-hidden="true" class="nidx">03</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span class="lbl">Dispatch board</span><span class="cnt" id="cntRec">—</span></button>
+<button aria-label="Live map" data-view="livemap" title="Live map" type="button"><span aria-hidden="true" class="nidx">04</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"></path><circle cx="12" cy="10" r="2.6"></circle></svg><span class="lbl">Live map</span></button>
+<div class="navlab lbl">Fleet</div>
+<button aria-label="Technicians" data-view="techs" title="Technicians" type="button"><span aria-hidden="true" class="nidx">05</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.7.6 2.7 2 3 4.3"></path></svg><span class="lbl">Technicians</span><span class="cnt" id="cntTechs">—</span></button>
+<button aria-label="Service points" data-view="points" title="Service points" type="button"><span aria-hidden="true" class="nidx">06</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M3 21h18M5 21V8l6-4v17M11 21V11l8 4v6M8 8h.01M8 12h.01M8 16h.01M14.5 15h.01"></path></svg><span class="lbl">Service points</span></button>
+<button aria-label="Customers" data-view="customers" title="Customers" type="button"><span aria-hidden="true" class="nidx">07</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="8" r="3.4"></circle><path d="M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5"></path></svg><span class="lbl">Customers</span></button>
+<div class="navlab lbl">Money</div>
+<button aria-label="Reports &amp; export" data-view="reports" title="Reports &amp; export" type="button"><span aria-hidden="true" class="nidx">08</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h7M9 8h3"></path></svg><span class="lbl">Reports &amp; export</span></button>
+<button aria-label="Field update" data-view="field" title="Field update" type="button"><span aria-hidden="true" class="nidx">09</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="18" rx="2.5" width="10" x="7" y="3"></rect><path d="M11 18h2"></path></svg><span class="lbl">Field update</span></button>
+<div class="sp"></div>
+<button aria-label="Settings" data-view="settings" title="Settings" type="button"><span aria-hidden="true" class="nidx">10</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" stroke-linecap="round"></path></svg><span class="lbl">Settings</span></button>
+<button aria-label="Help" data-view="help" title="Help" type="button"><span aria-hidden="true" class="nidx">11</span><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14M12 17.2h.01" stroke-linecap="round"></path></svg><span class="lbl">Help</span></button>
+</nav>
+<div class="side-meta"><span></span>BOGOR · ASIA/JAKARTA</div><div class="userbox">
+<span class="av" style="background:#111214">SK</span>
+<span class="ut"><b>Sara Khan</b><span>Lead Dispatcher</span></span>
+</div>
+</aside>
+<!-- ================= MAIN ================= -->
+<main class="main" id="mainContent">
+<div class="top">
+<div class="heading">
+<div class="date"><span aria-hidden="true" class="date-mark"></span><span id="todayLine">MINGGU, 06 DESEMBER 2026 · OPERATIONS</span></div>
+<h1 id="greet">Good afternoon, <em>Sara.</em></h1>
+<p class="sub">A little clarity. A better day in the field.</p>
+</div>
+<div class="header-tools">
+<div class="tool-row">
+<div class="search" title="Cari tugas atau tekan Ctrl K"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="12"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><input aria-label="Cari tugas, pelanggan, atau teknisi" autocomplete="off" id="globalSearch" placeholder="Cari tugas…"/><button aria-label="Buka pencarian cepat, Control K" class="kbd" id="commandBtn">⌘ K</button></div>
+<select aria-label="Filter zona" class="zsel" id="zoneFilter"></select>
+<button aria-label="Aktifkan mode gelap" class="iconbtn" id="themeBtn" title="Ubah mode tampilan"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="15"><path d="M20 14a8 8 0 0 1-10-10 8 8 0 1 0 10 10Z"></path></svg></button>
+<button aria-label="Aktivitas dan audit log" class="iconbtn" id="bellBtn" title="Aktivitas &amp; audit log"><svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20h4" stroke-linecap="round"></path></svg><span class="bdot"></span></button>
+</div>
+<div class="tool-row">
+<div class="mon"><span class="dot"></span><span id="monTxt">Monitoring 24 tasks</span><span class="demo-tag" title="Data contoh interaktif. Perubahan hanya tersimpan di perangkat ini.">DEMO</span></div>
+<button class="btn-pur" id="newTaskBtn"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" viewbox="0 0 16 16"><path d="M8 3v10M3 8h10"></path></svg>New task</button>
+</div>
+</div>
+</div>
+<!-- ========== VIEW: DASHBOARD ========== -->
+<section class="view on" id="view-dashboard">
+<div aria-label="Ringkasan tugas. Klik untuk memfilter tabel." class="kpis" id="kpiStrip"></div><div id="liveTicker"><span aria-hidden="true" class="tk-dot"></span><span id="tkMsg">Satu workspace. Setiap keputusan tercatat.</span><span id="syncState" title="Data demo. Keputusan disimpan di perangkat ini."><svg aria-hidden="true" fill="none" height="10" stroke="currentColor" stroke-width="1.3" viewbox="0 0 16 16" width="10"><path d="m3 8 3 3 7-7"></path></svg><span class="sync-copy">Tersimpan di perangkat</span></span><time class="tk-time" id="localClock">13:42 WIB</time></div>
+<div class="mid">
+<!-- HERO / TASK FOCUS CARD -->
+<div aria-label="Task focus" class="card hero" id="heroCard"></div>
+<!-- OPERATIONS BRIEF -->
+<section aria-labelledby="briefTitle" class="brief">
+<div class="brief-lead">
+<div class="bh" id="briefTitle"><span class="section-number">02</span>OPERATIONS BRIEF</div>
+<h3 id="briefHead">—</h3>
+<p class="brief-note" id="briefNote">Setiap rekomendasi punya alasan.<br/>Keputusan terakhir tetap di tangan Anda.</p>
+</div>
+<div class="brief-causes">
+<div class="blab">SINYAL YANG PERLU DILIHAT</div>
+<div id="causes"></div>
+<p class="cause-note" id="briefMeta">6 rekomendasi · 91% confidence</p>
+</div>
+<div class="brief-actions">
+<div class="blab">LANGKAH BERIKUTNYA<span class="queue-count" id="pendingRecCount">06 MENUNGGU</span></div>
+<div aria-label="Rekomendasi prioritas" id="recList"></div>
+<div class="bfoot"><button class="link arrow-link" id="reviewBtn">Review recommendations <svg aria-hidden="true" fill="none" height="11" stroke="currentColor" stroke-width="1.2" viewbox="0 0 16 16" width="11"><path d="M3 8h10m-4-4 4 4-4 4"></path></svg></button><button class="text-button" id="activityBtn">Lihat aktivitas ↗</button></div>
+</div>
+</section>
+</div>
+<div class="bot">
+<section aria-labelledby="networkTitle" class="panel">
+<div class="phead"><span class="section-number">03</span><h3 id="networkTitle">Live network</h3><span class="panel-meta" id="mapMeta">Jabodetabek · 8 teknisi</span></div>
+<div id="dashMap"></div>
+<div class="panel-foot"><span class="legend-key"><i></i>On track</span><span class="legend-key risk"><i></i>At risk</span><span class="legend-key exception"><i></i>Exception</span><span class="right network-state">Sesi demo · GPS contoh</span></div>
+</section>
+<section aria-labelledby="timelineTitle" class="panel">
+<div class="phead"><span class="section-number">04</span><h3 id="timelineTitle">Dispatch timeline</h3><button class="link arrow-link" data-goto="dispatch">Open dispatch <span aria-hidden="true">↗</span></button></div>
+<div id="dashTimeline"></div>
+</section>
+</div>
+<div class="sec">
+<div class="sechead"><span class="section-number">05</span><h3>Semua <em>tugas</em></h3><span class="hint" id="taskHint">64 penugasan hari ini</span>
+<span style="flex:1"></span>
+<button class="chip on" data-kf="all">All</button><button class="chip" data-kf="in_progress">In progress</button>
+<button class="chip" data-kf="at_risk">At risk</button><button class="chip" data-kf="exception">Exceptions</button>
+<button class="btn-ghost" id="exportCsvBtn" style="height:32px">⬇ Export CSV</button></div>
+<div class="card" style="overflow:hidden">
+<div style="overflow-x:auto"><table><thead><tr>
+<th>Task</th><th>Zona / Node</th><th>Technician</th><th>Status</th><th>Risk</th><th class="align-right">SLA due</th><th class="align-right" style="min-width:150px">Progress</th><th></th>
+</tr></thead><tbody id="dashTasks"></tbody></table></div>
+<div class="empty" id="dashTasksEmpty" style="display:none">Tidak ada tugas yang cocok dengan filter ini.</div>
+</div>
+</div>
+<div class="colophon"><span><b>FieldPulse.</b>   FIELD OPERATIONS, CONSIDERED.</span><span>JABODETABEK / DAILY OPERATIONS</span><span><span class="colophon-dot">●</span>DATA DEMO · LOCAL WORKSPACE</span></div>
+</section>
+<!-- ========== VIEW: TASKS ========== -->
+<section class="view" id="view-tasks">
+<div class="sechead" style="margin-top:16px"><h3>Tasks</h3><span class="hint">Seluruh penugasan, tersusun sesuai prioritas Anda.</span><span style="flex:1"></span>
+<select class="zsel" id="fStatus"><option value="">Semua status</option><option value="queued">Queued</option><option value="in_progress">In progress</option><option value="pending_issue">Pending issue</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+<select class="zsel" id="fRisk"><option value="">Semua risiko</option><option value="none">On track</option><option value="at_risk">At risk</option><option value="exception">Exception</option></select>
+<button class="btn-ghost" id="exportCsvBtn2">⬇ Export CSV</button></div>
+<div class="card" style="overflow:hidden"><div style="overflow-x:auto"><table><thead><tr>
+<th>Task</th><th>Customer</th><th>Zona / Node</th><th>Technician</th><th>Status</th><th>Risk</th><th class="align-right">SLA due</th><th class="align-right">Progress</th><th></th>
+</tr></thead><tbody id="allTasks"></tbody></table></div>
+<div class="empty" id="allTasksEmpty" style="display:none">Tidak ada tugas yang cocok.</div></div>
+</section>
+<!-- ========== VIEW: DISPATCH ========== -->
+<section class="view" id="view-dispatch">
+<div class="sechead" style="margin-top:16px"><h3>Dispatch board</h3><span class="hint">Jadwal harian · klik penugasan untuk detail · garis putus = konflik.</span></div>
+<div class="panel"><div id="fullTimeline"></div></div>
+<div class="sechead" style="margin-top:20px"><h3>Approval queue</h3><span class="hint">Approve / Reject · setiap keputusan tersimpan di perangkat dan tercatat di aktivitas.</span></div>
+<div class="grid2" id="recQueue"></div>
+</section>
+<!-- ========== VIEW: LIVE MAP ========== -->
+<section class="view" id="view-livemap">
+<div class="sechead" style="margin-top:16px"><h3>Live map</h3><span class="hint">Posisi teknisi, node layanan &amp; rute aktif · klik marker untuk fokus tugas</span></div>
+<div class="grid2" style="grid-template-columns:1.6fr 1fr">
+<div class="panel"><div id="bigMap"></div>
+<div style="display:flex;gap:14px;font-size:11px;color:var(--muted);font-weight:650;margin-top:8px;flex-wrap:wrap">
+<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D94E28;margin-right:5px"></i>Exception</span>
+<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#C77D1F;margin-right:5px"></i>At risk</span>
+<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#D94E28;margin-right:5px"></i>On track</span>
+<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#15161b;margin-right:5px"></i>Node congested/outage</span>
+</div></div>
+<div class="card" style="overflow:hidden"><table><thead><tr><th>Service point</th><th>Zona</th><th>Kapasitas</th><th>Tugas aktif</th></tr></thead><tbody id="pointRows"></tbody></table></div>
+</div>
+</section>
+<!-- ========== VIEW: TECHNICIANS ========== -->
+<section class="view" id="view-techs">
+<div class="sechead" style="margin-top:16px"><h3>Technicians</h3><span class="hint">Tim lapangan, keahlian, dan kapasitas kerja hari ini.</span></div>
+<div class="grid3" id="techCards"></div>
+</section>
+<!-- ========== VIEW: SERVICE POINTS ========== -->
+<section class="view" id="view-points">
+<div class="sechead" style="margin-top:16px"><h3>Service points</h3><span class="hint">Hub, node distribusi, dan titik layanan per zona.</span></div>
+<div class="card" style="overflow:hidden"><table><thead><tr><th>Kode</th><th>Nama</th><th>Zona</th><th>Koordinat</th><th>Kapasitas</th><th>Tugas aktif</th></tr></thead><tbody id="pointTable"></tbody></table></div>
+</section>
+<!-- ========== VIEW: CUSTOMERS ========== -->
+<section class="view" id="view-customers">
+<div class="sechead" style="margin-top:16px"><h3>Customers</h3><span class="hint">Pelanggan dari tugas aktif hari ini</span></div>
+<div class="card" style="overflow:hidden"><table><thead><tr><th>Customer</th><th>Zona</th><th>Tugas</th><th>Selesai</th><th>Berisiko</th><th>SLA berikutnya</th></tr></thead><tbody id="custRows"></tbody></table></div>
+</section>
+<!-- ========== VIEW: REPORTS ========== -->
+<section class="view" id="view-reports">
+<div class="sechead" style="margin-top:16px"><h3>Reports &amp; export</h3><span class="hint">Rekapitulasi sesuai filter zona dan pencarian saat ini.</span></div>
+<div class="grid3" id="successMetrics"></div>
+<div class="grid2" style="margin-top:14px">
+<div class="tcard"><h4>Ekspor rekapitulasi</h4>
+<p style="font-size:12px;color:var(--muted);margin:8px 0 14px;line-height:1.55">Unduh data tugas sesuai filter zona &amp; pencarian saat ini. CSV berisi seluruh kolom tugas + status risiko hasil engine SLA.</p>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<button class="btn-pur" id="expCsv" style="height:36px">⬇ CSV</button>
+<button class="btn-ghost" id="expSummary">⬇ Ringkasan (.txt)</button>
+<button class="btn-ghost" id="expPdf">🖨 Cetak / PDF</button>
+</div></div>
+<div class="tcard"><h4>Checklist acceptance criteria (MVP)</h4><div id="acceptList" style="margin-top:8px"></div></div>
+</div>
+</section>
+<!-- ========== VIEW: FIELD UPDATE ========== -->
+<section class="view" id="view-field">
+<div class="sechead" style="margin-top:16px"><h3>Field status update</h3><span class="hint">Update dari lapangan · progres langsung terlihat di command center.</span></div>
+<div class="grid2" style="grid-template-columns:1fr 1.15fr;align-items:start">
+<div class="phone">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:14px">
+<span class="av" id="fieldAv" style="background:#1E6B52">RP</span>
+<div><b id="fieldTechName" style="font-size:13.5px">Rizky Pratama</b><div style="font-size:11px;color:var(--muted)">Field Technician · Zona Bogor</div></div>
+<span class="pill green" style="margin-left:auto">● Online</span>
+</div>
+<form id="fieldForm">
+<div class="field"><label for="ffTask">Tugas saya</label><select id="ffTask"></select></div>
+<div class="field"><label for="ffStatus">Status baru</label><select id="ffStatus">
+<option value="in_progress">In progress — mulai / lanjutkan</option><option value="pending_issue">Pending issue — ada kendala</option>
+<option value="completed">Completed — selesai</option><option value="queued">Queued — kembali antre</option></select></div>
+<div class="field"><label for="ffProgress">Progress · <span id="ffPctLbl">40%</span></label><input id="ffProgress" max="100" min="0" step="5" type="range" value="40"/></div>
+<div class="field"><label for="ffNotes">Catatan lapangan</label><textarea id="ffNotes" placeholder="cth: Pelanggan tidak di rumah, jadwal ulang 16.00…" rows="3"></textarea></div>
+<div class="field"><label>Koordinat GPS</label>
+<div style="display:flex;gap:8px"><input id="ffGps" readonly="" value="-6.595, 106.816"/><button class="btn-ghost" id="gpsBtn" type="button">◎ Ambil GPS</button></div></div>
+<button class="btn-pur" style="width:100%;justify-content:center;height:44px" type="submit">Kirim update ke Command Center</button>
+</form>
+</div>
+<div class="tcard"><h4>Log lapangan terbaru</h4><p style="font-size:11.5px;color:var(--muted);margin:4px 0 8px">Jejak perubahan status dan catatan terbaru dari tim lapangan.</p><div id="fieldLogs"></div></div>
+</div>
+</section>
+<!-- ========== VIEW: SETTINGS ========== -->
+<section class="view" id="view-settings">
+<div class="sechead" style="margin-top:16px"><h3>Settings</h3><span class="hint">Ambang risiko untuk penilaian SLA pada sesi demo ini.</span></div>
+<div class="grid2" style="align-items:start">
+<div class="tcard"><h4>Ambang risiko SLA</h4>
+<p style="font-size:12px;color:var(--muted);margin:8px 0 14px;line-height:1.55">Aturan PRD §3: <b>Exception</b> bila lewat sla_due_at / pending issue / double-booking. <b>At Risk</b> bila sisa waktu ≤ ambang bawah dan belum mulai / tertahan. <b>On Track</b> sisanya.</p>
+<div class="mrow">
+<div class="field"><label for="setRiskMax">At-risk ≤ (menit)</label><input id="setRiskMax" max="240" min="10" type="number" value="45"/></div>
+<div class="field"><label for="setRiskMin">Kritis ≤ (menit)</label><input id="setRiskMin" max="120" min="1" type="number" value="15"/></div>
+</div>
+<button class="btn-pur" id="saveSettings" style="height:38px">Simpan &amp; hitung ulang risiko</button>
+<div id="settingsMsg" style="margin-top:10px;font-size:12px;color:var(--green);font-weight:700"></div></div>
+<div class="tcard"><h4>Zona operasional</h4><div id="zoneList" style="margin-top:8px"></div></div>
+</div>
+</section>
+<!-- ========== VIEW: HELP ========== -->
+<section class="view" id="view-help">
+<div class="sechead" style="margin-top:16px"><h3>Help — cara kerja FieldPulse</h3></div>
+<div class="grid2" style="align-items:start">
+<div class="tcard"><h4>Alur sistem end-to-end</h4><div id="flowSteps" style="margin-top:6px"></div></div>
+<div class="tcard"><h4>Aturan status risiko (SLA scoring)</h4>
+<div class="stat-row" style="border-bottom:1px solid #f5f5f8"><span><span class="pill green">On Track</span></span><b>Sisa SLA &gt; 45 mnt, rute jalan, tanpa kendala</b></div>
+<div class="stat-row" style="border-bottom:1px solid #f5f5f8"><span><span class="pill amber">At Risk</span></span><b>Sisa 15–45 mnt &amp; belum mulai / antrean node naik</b></div>
+<div class="stat-row"><span><span class="pill red">Exception</span></span><b>Lewat SLA, pending issue, atau double-booking</b></div>
+<h4 style="margin-top:16px">Target keberhasilan</h4>
+<div class="stat-row"><span>SLA on-time completion</span><b>≥ 94%</b></div>
+<div class="stat-row"><span>Mean Time to Triage</span><b>&lt; 3 menit</b></div>
+<div class="stat-row"><span>Saved-at-Risk rate</span><b>≥ 80%</b></div>
+<p style="font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.6">Persona: <b>Lead Dispatcher/Supervisor</b> (panel ini), <b>Field Technician</b> (menu Field update), <b>Operations Manager/Admin</b> (Settings &amp; Reports).</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- NEW TASK MODAL -->
+<div aria-hidden="true" class="overlay" id="newTaskOverlay">
+<div aria-labelledby="newTaskOverlayTitle" aria-modal="true" class="modal" role="dialog" tabindex="-1">
+<h3 id="newTaskOverlayTitle">New task</h3><div class="msub">Mulai dari detail kecil. Kami bantu menjaga sisanya tetap teratur.</div>
+<form id="newTaskForm">
+<div class="field"><label for="ntTitle">Judul tugas</label><input id="ntTitle" placeholder="cth: Instalasi fiber baru — Apartemen Sentul Tower" required=""/></div>
+<div class="mrow">
+<div class="field"><label for="ntCustomer">Customer</label><input id="ntCustomer" placeholder="Nama pelanggan / lokasi"/></div>
+<div class="field"><label for="ntZone">Zona</label><select id="ntZone"></select></div>
+</div>
+<div class="mrow">
+<div class="field"><label for="ntPoint">Service point</label><select id="ntPoint"></select></div>
+<div class="field"><label for="ntTech">Technician</label><select id="ntTech"></select></div>
+</div>
+<div class="mrow">
+<div class="field"><label for="ntDue">Batas SLA (selesai sebelum)</label><input id="ntDue" required="" type="datetime-local"/></div>
+<div class="field"><label for="ntStart">Mulai dijadwalkan</label><input id="ntStart" type="datetime-local"/></div>
+</div>
+<div style="display:flex;gap:9px;justify-content:flex-end;margin-top:6px">
+<button class="btn-ghost" id="ntCancel" type="button">Batal</button>
+<button class="btn-pur" style="height:38px" type="submit">Buat tugas</button>
+</div>
+</form>
+</div>
+</div>
+<!-- AUDIT LOG DRAWER -->
+<div aria-hidden="true" class="overlay" id="auditOverlay">
+<div aria-labelledby="auditOverlayTitle" aria-modal="true" class="modal" role="dialog" style="width:min(620px,100%)" tabindex="-1">
+<div style="display:flex;align-items:flex-start"><div><h3 id="auditOverlayTitle">AI activity &amp; audit log</h3><div class="msub">Jejak keputusan &amp; perubahan pada workspace demo ini.</div></div>
+<button class="iconbtn" id="auditClose" style="margin-left:auto">✕</button></div>
+<div id="auditList"></div>
+</div>
+</div>
+<div aria-atomic="true" aria-live="polite" class="sr-only" id="liveAnnounce" role="status"></div><div aria-label="Notifikasi" id="toasts"></div>
+
+
+
+
+<div aria-hidden="true" class="overlay" id="detailOverlay"><div aria-labelledby="detailModalTitle" aria-modal="true" class="modal" role="dialog" tabindex="-1"><div class="modal-top"><div><div class="eyebrow" id="detailCode">TASK DETAILS</div><h3 id="detailModalTitle" style="margin-top:6px">Detail tugas</h3></div><button aria-label="Tutup detail tugas" class="iconbtn" data-close="detailOverlay">×</button></div><div id="detailBody"></div></div></div>
+<div aria-hidden="true" class="overlay" id="paletteOverlay"><div aria-label="Pencarian cepat" aria-modal="true" class="modal palette-modal" role="dialog" tabindex="-1"><div class="palette-search"><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="17"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4 4"></path></svg><input aria-autocomplete="list" aria-controls="paletteList" aria-expanded="true" aria-label="Cari tugas atau halaman" autocomplete="off" id="palInput" placeholder="Ke mana kita hari ini?" role="combobox"/><button aria-label="Tutup pencarian" class="kbd" data-close="paletteOverlay">esc</button></div><div aria-label="Hasil pencarian" class="palette-list" id="paletteList" role="listbox"></div><div class="palette-foot"><span>↑ ↓ untuk memilih · ↵ untuk membuka</span><span>FIELDPULSE / QUICK FIND</span></div></div></div>
+<noscript><div class="empty">Aktifkan JavaScript untuk menggunakan workspace FieldPulse.</div></noscript>
+</body>
+</html>
